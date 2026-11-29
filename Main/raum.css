@@ -60,11 +60,11 @@ body {
     align-self: center;
 }
 
-.london-swiper .swiper-slide {
+.raum-swiper .swiper-slide {
     height: auto;
 }
 
-.london-swiper .swiper-slide img {
+.raum-swiper .swiper-slide img {
     display: block;
     width: 100%;
     height: auto;

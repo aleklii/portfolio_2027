@@ -19,6 +19,23 @@ if (lutzSwiper) {
     new Swiper(lutzSwiper, { loop: true });
 }
 
+const raumSwiper = document.querySelector(".raum-swiper");
+if (raumSwiper) {
+    new Swiper(raumSwiper, {
+        loop: true,
+        slidesPerView: 1,
+        speed: 0,
+        grabCursor: true,
+        allowTouchMove: true,
+        autoplay: {
+            delay: 500,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: false,
+            waitForTransition: false
+        }
+    });
+}
+
 const londonGallery = document.querySelector(".gallery");
 if (londonGallery) {
     const galleryTrack = londonGallery.querySelector(".gallery-track");

@@ -70,6 +70,12 @@ body {
     height: auto;
 }
 
+.london-swiper .swiper-slide video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 .gallery {
     box-sizing: border-box;
     width: 100%;
@@ -143,7 +149,7 @@ body {
     text-decoration: none;
 }
 
-.london-8 {
+.motion-1 {
     width: 100%;
     margin: 70px 0 0 0;
 }
