@@ -109,3 +109,7 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+.project-card span {
+    font-size: 20px;
+}
