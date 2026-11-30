@@ -52,10 +52,11 @@ body {
     grid-area: 1 / 1;
     width: 100%;
     height: auto;
+    border-radius: 12px;
 }
 
 .image-overlap > .swiper {
-    width: 60%;
+    width: 100%;
     justify-self: center;
     align-self: center;
 }

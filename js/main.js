@@ -1,3 +1,8 @@
+const navigationEntry = performance.getEntriesByType("navigation")[0];
+if (navigationEntry?.type === "reload" && !window.location.pathname.endsWith("/start.html")) {
+    window.location.replace("start.html");
+}
+
 // The London slider advances automatically at a steady pace.
 const londonSwiper = document.querySelector(".london-swiper");
 if (londonSwiper) {
@@ -156,26 +161,45 @@ if (londonGallery) {
 
         londonGallery.addEventListener("dragstart", (event) => event.preventDefault());
 
-        londonGallery.addEventListener("pointerdown", (event) => {
-            if (event.pointerType !== "touch" || !event.isPrimary) return;
+        londonGallery.addEventListener("touchstart", (event) => {
+            if (event.touches.length !== 1) {
+                pointerStart = null;
+                return;
+            }
+
+            const touch = event.touches[0];
             pointerStart = {
                 type: "touch",
-                id: event.pointerId,
-                x: event.clientX,
-                y: event.clientY
+                id: touch.identifier,
+                x: touch.clientX,
+                y: touch.clientY
             };
-        });
+        }, { passive: true });
 
-        londonGallery.addEventListener("pointerup", (event) => {
-            if (pointerStart?.type !== "touch" || event.pointerId !== pointerStart.id) return;
-            lastTouchAt = Date.now();
-            finishSwipe(event.clientX, event.clientY);
-        });
+        londonGallery.addEventListener("touchmove", (event) => {
+            if (pointerStart?.type !== "touch") return;
+            const touch = Array.from(event.touches).find(({ identifier }) => identifier === pointerStart.id);
+            if (!touch) return;
 
-        londonGallery.addEventListener("pointercancel", (event) => {
-            if (pointerStart?.type === "touch" && event.pointerId === pointerStart.id) {
-                pointerStart = null;
+            const deltaX = touch.clientX - pointerStart.x;
+            const deltaY = touch.clientY - pointerStart.y;
+            if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                if (event.cancelable) event.preventDefault();
+                lastTouchAt = Date.now();
+                finishSwipe(touch.clientX, touch.clientY);
             }
+        }, { passive: false });
+
+        londonGallery.addEventListener("touchend", (event) => {
+            if (pointerStart?.type !== "touch") return;
+            lastTouchAt = Date.now();
+            const touch = Array.from(event.changedTouches).find(({ identifier }) => identifier === pointerStart.id);
+            if (touch) finishSwipe(touch.clientX, touch.clientY);
+            else pointerStart = null;
+        }, { passive: true });
+
+        londonGallery.addEventListener("touchcancel", () => {
+            if (pointerStart?.type === "touch") pointerStart = null;
         });
 
         londonGallery.addEventListener("wheel", (event) => {

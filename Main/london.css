@@ -52,10 +52,11 @@ body {
     grid-area: 1 / 1;
     width: 100%;
     height: auto;
+    border-radius: 12px;
 }
 
 .image-overlap > .swiper {
-    width: 60%;
+    width: 80%;
     justify-self: center;
     align-self: center;
 }
@@ -80,6 +81,7 @@ body {
     touch-action: pan-y pinch-zoom;
     user-select: none;
     -webkit-user-drag: none;
+    border-radius: 12px;
 }
 
 .gallery-track {
@@ -97,6 +99,7 @@ body {
     height: auto;
     max-height: 80vh;
     object-fit: contain;
+    border-radius: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {
