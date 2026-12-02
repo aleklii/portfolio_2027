@@ -56,7 +56,7 @@ body {
 }
 
 .image-overlap > .swiper {
-    width: 80%;
+    width: 70%;
     justify-self: center;
     align-self: center;
 }
@@ -81,6 +81,7 @@ body {
     touch-action: pan-y pinch-zoom;
     user-select: none;
     -webkit-user-drag: none;
+    border-radius: 12px;
 }
 
 .gallery-track {

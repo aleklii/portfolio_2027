@@ -82,6 +82,13 @@ body {
     gap: 12px;
     color: inherit;
     text-decoration: none;
+    transform-origin: center;
+    transition: transform 300ms ease;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+    transform: scale(1.03);
 }
 
 .project-card img,
@@ -89,10 +96,6 @@ body {
     display: block;
     width: 100%;
     height: auto;
-}
-
-.project-card:hover span {
-    color: #ff0000;    
 }
 
 @media (max-width: 600px) {
@@ -112,4 +115,27 @@ body {
 
 .project-card span {
     font-size: 20px;
+    transition: font-size 300ms ease;
+}
+
+.project-card:hover span,
+.project-card:focus-visible span {
+    font-size: 25px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-card span {
+        transition: none;
+    }
+
+    .project-card:hover,
+    .project-card:focus-visible {
+        transform: none;
+    }
+
+    .project-card:hover span,
+    .project-card:focus-visible span {
+        font-size: 20px;
+    }
 }
