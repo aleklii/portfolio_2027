@@ -3,6 +3,10 @@
     --raster-abstand: 24px;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     padding: 0 var(--raster-abstand) var(--raster-abstand);
@@ -62,6 +66,7 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     gap: 50px;
+    scroll-margin-top: 100px;
 }
 
 .project-column {
@@ -110,6 +115,7 @@ body {
 
     .project-grid {
         grid-template-columns: 1fr;
+        scroll-margin-top: 84px;
     }
 }
 
@@ -124,6 +130,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
     .project-card,
     .project-card span {
         transition: none;
@@ -137,5 +147,19 @@ body {
     .project-card:hover span,
     .project-card:focus-visible span {
         font-size: 20px;
+    }
+}
+
+.schnitmate-blau {
+    display: block;
+    width: calc(100% + 2 * var(--raster-abstand));
+    height: auto;
+    margin-left: calc(-1 * var(--raster-abstand));
+}
+
+@media (max-width: 600px) {
+    .schnitmate-blau {
+        width: calc(100% + 32px);
+        margin-left: -16px;
     }
 }

@@ -1,6 +1,6 @@
 const navigationEntry = performance.getEntriesByType("navigation")[0];
-if (navigationEntry?.type === "reload" && !window.location.pathname.endsWith("/start.html")) {
-    window.location.replace("start.html");
+if (navigationEntry?.type === "reload" && !window.location.pathname.endsWith("/main.html")) {
+    window.location.replace("main.html");
 }
 
 // The London slider advances automatically at a steady pace.
