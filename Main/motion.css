@@ -104,10 +104,21 @@ body {
     height: auto;
     max-height: 80vh;
     object-fit: contain;
+    filter: blur(2px);
+    transition: filter 460ms ease;
+    border-radius: 12px;
+}
+
+.gallery-slide.is-active {
+    filter: blur(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
     .gallery-track {
+        transition-duration: 1ms;
+    }
+
+    .gallery-slide {
         transition-duration: 1ms;
     }
 }

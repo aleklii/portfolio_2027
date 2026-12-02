@@ -67,6 +67,10 @@ if (londonGallery) {
         let loopResetTimer;
 
         const positionTrack = (index, animate = true) => {
+            slides.forEach((slide, slideIndex) => {
+                slide.classList.toggle("is-active", slideIndex === index);
+            });
+
             const gap = parseFloat(getComputedStyle(galleryTrack).columnGap) || 0;
             const step = slides[0].getBoundingClientRect().width + gap;
             if (!animate) galleryTrack.style.transition = "none";
