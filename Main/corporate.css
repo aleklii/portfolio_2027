@@ -2,11 +2,13 @@ body {
     --raster-abstand: 24px;
     box-sizing: border-box;
     margin: 0;
-    padding: var(--raster-abstand);
+    padding: 0 var(--raster-abstand) var(--raster-abstand);
     min-height: 100vh;
     font-size: 16px;
     line-height: var(--raster-abstand);
-    background-color: #fff;
+    font-family: "Space Mono", monospace;
+    color: #fff;
+    background-color: #000000;
     background-image:
         linear-gradient(to right, rgba(150, 150, 150, 0.48) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(150, 150, 150, 0.48) 1px, transparent 1px),
@@ -100,7 +102,7 @@ body {
     height: auto;
     max-height: 80vh;
     object-fit: contain;
-    filter: blur(2px);
+    filter: blur(4px);
     transition: filter 460ms ease;
     border-radius: 12px;
 }
@@ -129,7 +131,7 @@ body {
     gap: 20px;
     min-height: 80px;
     padding: 0 32px;
-    background-color: #fff;
+    background-color: #000000;
     font-family: 'Space Mono', monospace;
 }
 
@@ -139,7 +141,7 @@ body {
     bottom: -12px;
     left: 0;
     height: 12px;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.14), transparent);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.302), transparent);
     content: "";
     pointer-events: none;
 }
@@ -155,6 +157,12 @@ body {
 .site-navigation a {
     color: inherit;
     text-decoration: none;
+    transition: text-shadow 180ms ease;
+}
+
+.site-navigation a:hover,
+.site-navigation a:focus-visible {
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.9), 0 0 16px rgba(255, 255, 255, 0.55);
 }
 
 .corporate-10 {
