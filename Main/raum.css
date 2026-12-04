@@ -172,3 +172,40 @@ body {
     width: 100%;
     margin: 70px 0 0 0;
 }
+
+.layout-info {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 3rem 0.5rem 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.layout-info__details,
+.layout-info__description,
+.layout-info__caption {
+    margin: 0;
+}
+
+.layout-info__caption {
+    font-size: 20px;
+}
+
+@media (min-width: 40rem) {
+    .layout-info {
+        grid-template-columns: minmax(8rem, 1fr) minmax(0, 3.2fr);
+        column-gap: 4rem;
+        row-gap: 8rem;
+        margin: 8rem 2rem 8rem;
+    }
+
+    .layout-info__description {
+        max-width: 48rem;
+    }
+
+    .layout-info__caption {
+        grid-column: 1 / -1;
+    }
+}
